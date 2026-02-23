@@ -28,6 +28,8 @@ load(
     "variable_with_value",
     "with_feature_set",
 )
+# cc_common and CcToolchainConfigInfo are Bazel 8 builtins - loading them
+# from @rules_cc causes provider identity mismatches via cc_compatibility_proxy.
 
 def layering_check_features(compiler):
     if compiler != "clang":
